@@ -4,6 +4,7 @@ description: '不用后台编辑器。新建 Markdown 文件、写好标题和�
 pubDate: 2026-09-23
 tags: ['写作', '建站']
 theme: workflow
+draft: true
 ---
 
 > 这篇文章是操作示例，熟悉发布流程后可以删除。

@@ -36,7 +36,7 @@ theme: journal
 正文从这里开始。
 ```
 
-`theme` 可选 `journal`、`workflow`、`ideas`，决定文章封面的颜色。`draft: true` 会让文章在网站构建时隐藏。网址来自文件名，例如 `hello-shop.md` 对应 `/posts/hello-shop/`。仓库里已有的三篇文章是示例，请在公开发布前修改或删除。
+`theme` 可选 `journal`、`workflow`、`ideas`，决定文章封面的颜色。`draft: true` 会让文章在网站构建时隐藏。网址来自文件名，例如 `hello-shop.md` 对应 `/posts/hello-shop/`。网站目前只展示「开张记」；另外两篇带 `draft: true` 的文件是写作示例。
 
 ## 免费部署到 GitHub Pages
 

@@ -4,6 +4,7 @@ description: '不必等到想法足够完整才动笔。先留下一些关键词
 pubDate: 2026-09-22
 tags: ['灵感', '随笔']
 theme: ideas
+draft: true
 ---
 
 > 这篇文章是占位示例，可以直接替换为你的真实内容。
