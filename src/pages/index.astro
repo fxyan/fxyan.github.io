@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts } from '../lib/posts';
+import { site, url } from '../lib/site';
+
+const posts = await getPosts();
+---
+
+<BaseLayout>
+  <div class="home-shell">
+    <section class="home-intro" aria-labelledby="home-title">
+      <div class="home-intro__copy">
+        <p class="section-kicker"><span>✳</span> WELCOME TO MY LITTLE CORNER</p>
+        <h1 id="home-title">天羽的<span>杂货商店</span><i aria-hidden="true">.</i></h1>
+        <p>{site.intro}</p>
+      </div>
+      <div class="intro-emblem" aria-hidden="true"><span>TY</span><small>EST. 2026</small></div>
+    </section>
+
+    <section class="posts-section" aria-labelledby="latest-title">
+      <div class="section-heading">
+        <div><p class="section-kicker">THE JOURNAL</p><h2 id="latest-title">最新文章<span class="heading-mark">✦</span></h2></div>
+        <a href={url('/search/')}>探索全部 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="post-list">{posts.map((post) => <PostCard post={post} />)}</div>
+    </section>
+
+    <aside class="home-note"><span>✳</span><p>一家慢慢上架的杂货商店。希望你能在这里，找到一件刚好用得上的东西。</p></aside>
+  </div>
+</BaseLayout>

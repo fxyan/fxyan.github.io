@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts } from '../lib/posts';
+import { postUrl } from '../lib/site';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="搜索文章">
+  <div class="search-page">
+    <p class="section-kicker"><span>✳</span> FIND SOMETHING GOOD</p>
+    <h1>在杂货商店里<span>找一找</span></h1>
+    <label class="search-box" for="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="search-input" type="search" placeholder="搜索标题、简介或标签…" autocomplete="off" /><kbd>⌘ K</kbd></label>
+    <p class="search-count" id="search-count">共 {posts.length} 篇文章</p>
+    <div class="search-results" id="search-results">
+      {posts.map((post) => <a class="search-result" href={postUrl(post.id)} data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`.toLowerCase()} data-tags={post.data.tags.join('|')}><span class="search-result__icon">✳</span><span><strong>{post.data.title}</strong><small>{post.data.description}</small></span><span aria-hidden="true">↗</span></a>)}
+    </div>
+    <p class="empty-state" id="empty-state" hidden>还没有找到相关的文章，换个词试试。</p>
+  </div>
+  <script>
+    const input = document.querySelector<HTMLInputElement>('#search-input');
+    const results = [...document.querySelectorAll<HTMLElement>('.search-result')];
+    const count = document.querySelector<HTMLElement>('#search-count');
+    const empty = document.querySelector<HTMLElement>('#empty-state');
+    const tag = new URLSearchParams(location.search).get('tag');
+    if (input && tag) input.value = tag;
+
+    function filterPosts() {
+      const query = input?.value.trim().toLowerCase() || '';
+      let visible = 0;
+      for (const result of results) {
+        const matches = (result.dataset.search || '').includes(query);
+        result.hidden = !matches;
+        if (matches) visible++;
+      }
+      if (count) count.textContent = query ? `找到 ${visible} 篇相关文章` : `共 ${visible} 篇文章`;
+      if (empty) empty.hidden = visible !== 0;
+    }
+
+    input?.addEventListener('input', filterPosts);
+    filterPosts();
+  </script>
+</BaseLayout>

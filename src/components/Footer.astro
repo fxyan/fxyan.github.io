@@ -1,0 +1,10 @@
+---
+import { site, url } from '../lib/site';
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><span class="footer-star">✳</span> {site.name} <span class="footer-divider">/</span> 慢慢写，慢慢收集。</p>
+    <div><a href={url('/about/')}>关于本站</a><a href={url('/rss.xml')}>RSS 订阅</a><span>© {new Date().getFullYear()} {site.author}</span></div>
+  </div>
+</footer>

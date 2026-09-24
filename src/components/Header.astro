@@ -1,0 +1,26 @@
+---
+import { site, url } from '../lib/site';
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href={url('/')} aria-label={`${site.name}首页`}>
+      <span class="brand__seal">羽</span>
+      <span class="brand__name">{site.name}</span>
+    </a>
+    <nav class="primary-nav" aria-label="主导航">
+      <a href={url('/')}>文章</a>
+      <a href={url('/about/')}>关于</a>
+    </nav>
+    <div class="header-actions">
+      <a class="search-link" href={url('/search/')} aria-label="搜索文章">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <span>搜索</span><kbd>⌘ K</kbd>
+      </a>
+      <a class="subscribe-link" href={url('/rss.xml')}>订阅博客</a>
+      <button class="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.3A8.5 8.5 0 0 1 8.7 3.5 8.5 8.5 0 1 0 20.5 15.3Z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>

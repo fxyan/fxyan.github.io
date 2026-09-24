@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cover from '../../components/Cover.astro';
+import { getPosts, formatDate } from '../../lib/posts';
+import { site, url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <div class="article-shell">
+    <a class="back-link" href={url('/')}>← 返回文章列表</a>
+    <header class="article-header">
+      <p class="section-kicker"><span>✳</span> THE JOURNAL / {formatDate(post.data.pubDate)}</p>
+      <h1>{post.data.title}</h1>
+      <p class="article-description">{post.data.description}</p>
+      <div class="article-meta"><span class="author-badge">羽</span><span>{site.author}</span><span class="meta-divider"></span><span>{formatDate(post.data.pubDate)}</span><div class="tag-list">{post.data.tags.map((tag) => <a href={url(`/search/?tag=${encodeURIComponent(tag)}`)}>{tag}</a>)}</div></div>
+    </header>
+    <Cover theme={post.data.theme} large />
+    <div class="article-grid">
+      <article class="prose"><Content /></article>
+      {headings.length > 0 && <aside class="toc"><p>本文目录</p><nav aria-label="文章目录">{headings.filter((heading) => heading.depth <= 3).map((heading) => <a class:list={[`toc-depth-${heading.depth}`]} href={`#${heading.slug}`}>{heading.text}</a>)}</nav></aside>}
+    </div>
+    <div class="article-end"><span>✳</span><p>感谢读到这里。下一件杂货，正在路上。</p><a href={url('/')}>返回首页 ↗</a></div>
+  </div>
+</BaseLayout>

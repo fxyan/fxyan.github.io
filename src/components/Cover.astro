@@ -1,0 +1,26 @@
+---
+interface Props {
+  theme: 'journal' | 'workflow' | 'ideas';
+  large?: boolean;
+}
+const { theme, large = false } = Astro.props;
+const labels = {
+  journal: ['A LITTLE SPACE', '拾起日常的灵感'],
+  workflow: ['WRITE · BUILD · SHARE', '写下来，然后发布'],
+  ideas: ['COLLECTION NO. 01', '想法仍在生长'],
+};
+---
+
+<div class:list={['cover', `cover--${theme}`, { 'cover--large': large }]} aria-hidden="true">
+  <div class="cover__grain"></div>
+  <span class="cover__orbit cover__orbit--one"></span>
+  <span class="cover__orbit cover__orbit--two"></span>
+  <span class="cover__spark cover__spark--one">✦</span>
+  <span class="cover__spark cover__spark--two">✳</span>
+  <div class="cover__sheet">
+    <span class="cover__eyebrow">{labels[theme][0]}</span>
+    <strong>{labels[theme][1]}</strong>
+    <span class="cover__line"></span>
+    <span class="cover__signature">TY / NOTES</span>
+  </div>
+</div>

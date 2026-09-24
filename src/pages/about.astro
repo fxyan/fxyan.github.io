@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, url } from '../lib/site';
+---
+
+<BaseLayout title="关于">
+  <div class="simple-page">
+    <p class="section-kicker"><span>✳</span> ABOUT THIS LITTLE SHOP</p>
+    <h1>关于这间<br /><em>杂货商店</em></h1>
+    <div class="simple-page__body">
+      <p>你好，这里是「{site.name}」。它是一间放在互联网上的小店，收集值得记录的想法、技术笔记和日常发现。</p>
+      <p>文章用 Markdown 写成，保存在自己的 Git 仓库里。想增加一篇文章，只要在 <code>src/content/blog/</code> 新建一个 <code>.md</code> 文件即可。</p>
+      <p>这里的介绍目前是一份起点。你可以把它改成自己的故事、兴趣和联系方式。</p>
+      <a class="text-link" href={url('/')}>去看看文章 ↗</a>
+    </div>
+  </div>
+</BaseLayout>
