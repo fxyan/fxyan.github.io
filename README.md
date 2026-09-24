@@ -40,14 +40,10 @@ theme: journal
 
 ## 免费部署到 GitHub Pages
 
-1. 在 GitHub 新建公开仓库。若仓库名是 `你的用户名.github.io`，网址就是 `https://你的用户名.github.io/`；其他仓库名对应 `https://你的用户名.github.io/仓库名/`。
-2. 将本目录推送到仓库的 `main` 分支。可用 GitHub Desktop 完成，也可在终端运行：
+1. 登录 GitHub 账号 `fxyan`，新建公开仓库 `fxyan.github.io`。仓库初始化时不要勾选 README、`.gitignore` 或 License；这些文件已经在本地。网站地址将是 `https://fxyan.github.io/`。
+2. 本地仓库已初始化，SSH remote 也已配置。创建远端仓库后，在本目录运行：
 
    ```bash
-   git init -b main
-   git add .
-   git commit -m "Create blog"
-   git remote add origin https://github.com/你的用户名/你的仓库名.git
    git push -u origin main
    ```
 
